@@ -3,27 +3,29 @@ extends Node
 
 # Overlays.
 
-@onready var player_overlay := $OverlayCanvasLayer/PlayerOverlay
+@onready var player_overlay := %PlayerOverlay
 
-@onready var health_overlay := $OverlayCanvasLayer/PlayerOverlay/HealthOverlay
+@onready var health_overlay := %HealthOverlay
 
-@onready var help_overlay := $OverlayCanvasLayer/PlayerOverlay/HelpOverlay
+@onready var points_overlay := %PointsOverlay
+
+@onready var help_overlay := %HelpOverlay
 
 # Main Menu.
 
-@onready var main_menu_base : Control = $MenuCanvasLayer/MainMenu
+@onready var main_menu_base : Control = %MainMenu
 
 # Credits Menu.
 
-@onready var credits_menu_base := $MenuCanvasLayer/CreditsMenu
+@onready var credits_menu_base := %CreditsMenu
 
 # Help Menu.
 
-@onready var help_menu_base := $MenuCanvasLayer/HelpMenu
+@onready var help_menu_base := %HelpMenu
 
 # Game Over Menu.
 
-@onready var game_over_menu_base := $MenuCanvasLayer/GameOverMenu
+@onready var game_over_menu_base := %GameOverMenu
 
 
 # Virtual methods.
@@ -55,7 +57,6 @@ func _on_main_menu_help_pressed() -> void:
 
 func _on_main_menu_quit_pressed() -> void:
 	do_quit()
-
 
 
 func _on_main_menu_continue_pressed() -> void:
@@ -104,10 +105,12 @@ func open_main_menu() -> void:
 	player_overlay.visible = false
 	get_tree().paused = true
 
+
 func close_main_menu() -> void:
 	main_menu_base.visible = false
 	player_overlay.visible = true
 	get_tree().paused = false
+
 
 func toggle_menu() -> void:
 	if game_over_menu_base.visible:
@@ -168,6 +171,10 @@ func do_quit() -> void:
 
 func update_health(lives: int) -> void:
 	health_overlay.update_health(lives)
+
+
+func update_points(points: int) -> void:
+	points_overlay.update_points(points)
 
 
 func game_over() -> void:

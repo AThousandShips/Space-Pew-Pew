@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://4rwvrjl2mc0d"]
+
+[ext_resource type="Script" uid="uid://dhyskhcjfbymg" path="res://UI/PlayerOverlay/PointsOverlay/PointsOverlay.gd" id="1_era64"]
+[ext_resource type="Texture2D" uid="uid://b6v5annld0f3k" path="res://Asteroids/AsteroidBrownBig4.svg" id="2_era64"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_18yuf"]
+bg_color = Color(0.336608, 0.336608, 0.336608, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="PointsOverlay" type="Control" unique_id=333617445]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_era64")
+
+[node name="Panel" type="Panel" parent="." unique_id=558135015]
+custom_minimum_size = Vector2(180, 80)
+propagate_maximum_size = true
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 80.0
+theme_type_variation = &"PanelOverlay"
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1011218507]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.5
+offset_right = -2.5
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="PointsHolder" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=2110521526]
+layout_mode = 2
+
+[node name="PointsCounter" type="Label" parent="Panel/MarginContainer/PointsHolder" unique_id=1543437558]
+unique_name_in_owner = true
+auto_translate_mode = 2
+custom_minimum_size = Vector2(95, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "9999x"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Control" type="Control" parent="Panel/MarginContainer/PointsHolder" unique_id=2145642981]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PointsSingle" type="Control" parent="Panel/MarginContainer/PointsHolder" unique_id=2005046935]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Panel" type="Panel" parent="Panel/MarginContainer/PointsHolder/PointsSingle" unique_id=1536407332]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_18yuf")
+
+[node name="PointsHolder" type="Control" parent="Panel/MarginContainer/PointsHolder/PointsSingle/Panel" unique_id=1980271143]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(30, 30)
+
+[node name="TextureRect" type="TextureRect" parent="Panel/MarginContainer/PointsHolder/PointsSingle/Panel/PointsHolder" unique_id=762131089]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.5
+offset_top = 6.5
+offset_right = 43.5
+offset_bottom = 41.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_era64")

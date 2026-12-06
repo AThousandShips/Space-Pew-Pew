@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://jgl7q1qs2evg" path="res://UI/GameOverMenu/GameOverMenu.tscn" id="4_e707p"]
 [ext_resource type="PackedScene" uid="uid://bb1j8gc71nsxn" path="res://UI/HelpMenu/HelpMenu.tscn" id="4_f1fl4"]
 [ext_resource type="PackedScene" uid="uid://m3mbkkkty30" path="res://UI/CreditsMenu/CreditsMenu.tscn" id="4_jqf55"]
+[ext_resource type="PackedScene" uid="uid://4rwvrjl2mc0d" path="res://UI/PlayerOverlay/PointsOverlay/PointsOverlay.tscn" id="4_qgmx8"]
 [ext_resource type="PackedScene" uid="uid://c2nk5rmeipgr2" path="res://UI/VersionOverlay/VersionOverlay.tscn" id="9_qgmx8"]
 
 [node name="UI" type="Node" unique_id=719229417]
@@ -24,6 +25,7 @@ offset_bottom = 360.0
 [node name="OverlayCanvasLayer" type="CanvasLayer" parent="." unique_id=424939280]
 
 [node name="PlayerOverlay" type="Control" parent="OverlayCanvasLayer" unique_id=226089750]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(1152, 720)
 layout_mode = 3
 anchors_preset = 8
@@ -38,24 +40,55 @@ offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HealthOverlay" parent="OverlayCanvasLayer/PlayerOverlay" unique_id=1945925229 instance=ExtResource("3_d050y")]
-layout_mode = 1
+[node name="MarginContainer" type="MarginContainer" parent="OverlayCanvasLayer/PlayerOverlay" unique_id=1595894686]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="OverlayCanvasLayer/PlayerOverlay/MarginContainer" unique_id=1372168821]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HealthOverlay" parent="OverlayCanvasLayer/PlayerOverlay/MarginContainer/HBoxContainer" unique_id=1945925229 instance=ExtResource("3_d050y")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PointsOverlay" parent="OverlayCanvasLayer/PlayerOverlay/MarginContainer/HBoxContainer" unique_id=333617445 instance=ExtResource("4_qgmx8")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="HelpOverlay" parent="OverlayCanvasLayer/PlayerOverlay" unique_id=776700071 instance=ExtResource("4_d050y")]
-layout_mode = 1
+unique_name_in_owner = true
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1152.0
+offset_right = 1152.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="MenuCanvasLayer" type="CanvasLayer" parent="." unique_id=1867001434]
 
 [node name="MainMenu" parent="MenuCanvasLayer" unique_id=1231314691 instance=ExtResource("4_byuxr")]
+unique_name_in_owner = true
 visible = false
 
 [node name="CreditsMenu" parent="MenuCanvasLayer" unique_id=363485823 instance=ExtResource("4_jqf55")]
+unique_name_in_owner = true
 visible = false
 
 [node name="HelpMenu" parent="MenuCanvasLayer" unique_id=1732615463 instance=ExtResource("4_f1fl4")]
+unique_name_in_owner = true
 visible = false
 
 [node name="GameOverMenu" parent="MenuCanvasLayer" unique_id=6943274 instance=ExtResource("4_e707p")]
+unique_name_in_owner = true
 visible = false
 
 [node name="VersionCanvasLayer" type="CanvasLayer" parent="." unique_id=2096120928]

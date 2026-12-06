@@ -1,7 +1,11 @@
 extends RigidBody2D
 
 
+## List of parts to spawn when destroyed.
 @export var part_scenes : Array[PackedScene]
+
+## Number of points awarded on destroying.
+@export var score_value : int = 1
 
 
 func exit_map() -> void:
@@ -21,8 +25,10 @@ func _spawn_parts() -> void:
 
 
 func _on_detector_body_entered(body: Node2D) -> void:
-	if body.has_method(&"hit_target") and body.hit_target():
-		# TODO: Add to score.
+	if not visible:
+		return
+
+	if body.has_method(&"hit_target") and body.hit_target(score_value):
 		visible = false
 		_spawn_parts()
 		queue_free()

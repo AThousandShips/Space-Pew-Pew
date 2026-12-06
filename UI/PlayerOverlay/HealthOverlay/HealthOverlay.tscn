@@ -19,20 +19,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5pl0f")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=402016640]
-layout_mode = 1
-anchors_preset = -1
-offset_right = 176.0
-offset_bottom = 96.0
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-
-[node name="Panel" type="Panel" parent="MarginContainer" unique_id=558135015]
+[node name="Panel" type="Panel" parent="." unique_id=558135015]
 custom_minimum_size = Vector2(160, 80)
-layout_mode = 2
+propagate_maximum_size = true
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 80.0
 theme_type_variation = &"PanelOverlay"
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel" unique_id=1011218507]
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1011218507]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,10 +39,11 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="HealthHolder" type="HBoxContainer" parent="MarginContainer/Panel/MarginContainer" unique_id=2110521526]
+[node name="HealthHolder" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=2110521526]
 layout_mode = 2
+size_flags_horizontal = 17
 
-[node name="HealthCounter" type="Label" parent="MarginContainer/Panel/MarginContainer/HealthHolder" unique_id=1543437558]
+[node name="HealthCounter" type="Label" parent="Panel/MarginContainer/HealthHolder" unique_id=1543437558]
 unique_name_in_owner = true
 auto_translate_mode = 2
 custom_minimum_size = Vector2(65, 0)
@@ -59,16 +55,16 @@ text = "99x"
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="Control" type="Control" parent="MarginContainer/Panel/MarginContainer/HealthHolder" unique_id=2145642981]
+[node name="Control" type="Control" parent="Panel/MarginContainer/HealthHolder" unique_id=2145642981]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HealthSingle" type="Control" parent="MarginContainer/Panel/MarginContainer/HealthHolder" unique_id=2005046935]
+[node name="HealthSingle" type="Control" parent="Panel/MarginContainer/HealthHolder" unique_id=2005046935]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="Panel" type="Panel" parent="MarginContainer/Panel/MarginContainer/HealthHolder/HealthSingle" unique_id=1536407332]
+[node name="Panel" type="Panel" parent="Panel/MarginContainer/HealthHolder/HealthSingle" unique_id=1536407332]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 1
 anchors_preset = 15
@@ -78,7 +74,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_18yuf")
 
-[node name="HealthHolder" type="Control" parent="MarginContainer/Panel/MarginContainer/HealthHolder/HealthSingle/Panel" unique_id=1980271143]
+[node name="HealthHolder" type="Control" parent="Panel/MarginContainer/HealthHolder/HealthSingle/Panel" unique_id=1980271143]
 custom_minimum_size = Vector2(60, 60)
 layout_mode = 1
 anchors_preset = 15
@@ -89,7 +85,7 @@ grow_vertical = 2
 rotation = 0.7853982
 pivot_offset = Vector2(30, 30)
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/Panel/MarginContainer/HealthHolder/HealthSingle/Panel/HealthHolder" unique_id=762131089]
+[node name="TextureRect" type="TextureRect" parent="Panel/MarginContainer/HealthHolder/HealthSingle/Panel/HealthHolder" unique_id=762131089]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5

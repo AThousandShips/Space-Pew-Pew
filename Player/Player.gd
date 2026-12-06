@@ -27,6 +27,7 @@ const LASER_VELOCITY = 500
 
 
 var lives := 5
+var score := 0
 var shoot_time := 0.0
 var is_hit := false
 var hit_tween : Tween
@@ -44,6 +45,11 @@ func collide_target(_area: PhysicsBody2D) -> bool:
 		return true
 
 	return false
+
+
+func add_score(points: int) -> void:
+	score += points
+	_update_points()
 
 
 func _get_hit() -> void:
@@ -80,6 +86,7 @@ func _end_hit() -> void:
 
 func _ready() -> void:
 	_update_lives()
+	_update_points()
 
 
 func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
@@ -149,6 +156,7 @@ func _spawn_laser_at(laser_position: Vector2) -> void:
 	laser.position = laser_position
 
 	laser.linear_velocity = global_transform.basis_xform(Vector2(0.0, -LASER_VELOCITY))
+	laser.source = self
 
 	get_parent().add_child.call_deferred(laser)
 	add_collision_exception_with(laser)
@@ -162,3 +170,7 @@ func _spawn_laser() -> void:
 
 func _update_lives() -> void:
 	UI.update_health(lives)
+
+
+func _update_points() -> void:
+	UI.update_points(score)
