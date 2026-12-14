@@ -1,7 +1,7 @@
 extends RigidBody2D
 
 
-@onready var despawn_timer : Timer = $DespawnTimer
+@onready var despawn_timer: Timer = $DespawnTimer
 
 
 func _ready() -> void:

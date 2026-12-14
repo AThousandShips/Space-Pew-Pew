@@ -2,7 +2,7 @@ extends RigidBody2D
 
 
 # The player or other object that fired this, for score.
-var source : Node = null
+var source: Node = null
 
 
 func exit_map() -> void:

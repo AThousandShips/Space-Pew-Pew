@@ -8,7 +8,7 @@ extends Node2D
 @onready var world_bounds_shape := $WorldBounds/WorldBoundsShape
 
 
-@export var asteroid_scenes : Array[PackedScene]
+@export var asteroid_scenes: Array[PackedScene]
 
 
 func _update_bounds() -> void:
@@ -34,15 +34,15 @@ func _on_world_bounds_body_exited(body: Node2D) -> void:
 func _on_spawn_timer_timeout() -> void:
 	assert(not asteroid_scenes.is_empty())
 
-	var asteroid : RigidBody2D = (asteroid_scenes.pick_random() as PackedScene).instantiate()
+	var asteroid: RigidBody2D = (asteroid_scenes.pick_random() as PackedScene).instantiate()
 
 	# Find position using path.
 	spawn_point.progress_ratio = randf()
 
-	var spawn_pos : Vector2 = spawn_point.global_position
+	var spawn_pos: Vector2 = spawn_point.global_position
 
 	# Get direction from spawn position, rotated by 90 degrees.
-	var spawn_dir : float = spawn_point.rotation + PI / 2.0
+	var spawn_dir: float = spawn_point.rotation + PI / 2.0
 
 	# Offset direction randomly.
 	spawn_dir += randf_range(-PI / 8, PI / 8)

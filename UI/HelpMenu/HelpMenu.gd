@@ -46,9 +46,9 @@ var CONTROL_ITEMS = [
 
 # Help Menu.
 
-@onready var controls_tree : Tree = %ControlsTree
+@onready var controls_tree: Tree = %ControlsTree
 
-@onready var close_button : Button = %CloseButton
+@onready var close_button: Button = %CloseButton
 
 
 func _ready() -> void:
@@ -96,10 +96,10 @@ func _controls_add_control_item(item: ControlItem, parent: TreeItem) -> TreeItem
 func _fill_controls() -> void:
 	var root_node := controls_tree.create_item()
 
-	for group : ControlGroup in CONTROL_ITEMS:
+	for group: ControlGroup in CONTROL_ITEMS:
 		var group_item := _controls_add_group_item(group, root_node)
 
-		for item : ControlItem in group.items:
+		for item: ControlItem in group.items:
 			_controls_add_control_item(item, group_item)
 
 

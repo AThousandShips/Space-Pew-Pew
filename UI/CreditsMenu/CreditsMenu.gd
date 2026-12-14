@@ -4,36 +4,36 @@ extends Control
 signal close_pressed()
 
 
-const TITLE_ATTRIBUTE_NAME = "title"
-const URL_ATTRIBUTE_NAME = "url"
-const LINK_ATTRIBUTE_NAME = "link"
-const TEXT_ATTRIBUTE_NAME = "text"
-const ELEMENTS_ATTRIBUTE_NAME = "elements"
-const FILES_ATTRIBUTE_NAME = "files"
-const FROM_ATTRIBUTE_NAME = "from"
-const FROM_URL_ATTRIBUTE_NAME = "from_url"
-const AUTHOR_ATTRIBUTE_NAME = "author"
-const AUTHOR_URL_ATTRIBUTE_NAME = "author_url"
-const SOURCE_ATTRIBUTE_NAME = "source"
-const TRANSLATE_ATTRIBUTE_NAME = "translate"
-const TRANSLATE_FROM_ATTRIBUTE_NAME = "translate_from"
-const TRANSLATE_AUTHOR_ATTRIBUTE_NAME = "translate_author"
+const TITLE_ATTRIBUTE_NAME: String = "title"
+const URL_ATTRIBUTE_NAME: String = "url"
+const LINK_ATTRIBUTE_NAME: String = "link"
+const TEXT_ATTRIBUTE_NAME: String = "text"
+const ELEMENTS_ATTRIBUTE_NAME: String = "elements"
+const FILES_ATTRIBUTE_NAME: String = "files"
+const FROM_ATTRIBUTE_NAME: String = "from"
+const FROM_URL_ATTRIBUTE_NAME: String = "from_url"
+const AUTHOR_ATTRIBUTE_NAME: String = "author"
+const AUTHOR_URL_ATTRIBUTE_NAME: String = "author_url"
+const SOURCE_ATTRIBUTE_NAME: String = "source"
+const TRANSLATE_ATTRIBUTE_NAME: String = "translate"
+const TRANSLATE_FROM_ATTRIBUTE_NAME: String = "translate_from"
+const TRANSLATE_AUTHOR_ATTRIBUTE_NAME: String = "translate_author"
 
-const BODY_PRE = "[font_size=18]\n"
-const BODY_POST = "[/font_size]\n"
+const BODY_PRE: String = "[font_size=18]\n"
+const BODY_POST: String = "[/font_size]\n"
 
-const LINK_PLAIN_TEMPLATE = "[url]{0}[/url]"
-const LINK_TEMPLATE = "[url={0}]{1}[/url]"
+const LINK_PLAIN_TEMPLATE: String = "[url]{0}[/url]"
+const LINK_TEMPLATE: String = "[url={0}]{1}[/url]"
 
-const SUPER_SECTION_TEMPLATE = "[font_size=32][center]{0}[/center][/font_size]\n[hr]\n"
-const SECTION_TEMPLATE = "[font_size=24][center]{0}[/center][/font_size]\n[hr]\n"
-const SUB_SECTION_TEMPLATE = "[font_size=20][center]{0}[/center][/font_size]\n[hr]\n"
+const SUPER_SECTION_TEMPLATE: String = "[font_size=32][center]{0}[/center][/font_size]\n[hr]\n"
+const SECTION_TEMPLATE: String = "[font_size=24][center]{0}[/center][/font_size]\n[hr]\n"
+const SUB_SECTION_TEMPLATE: String = "[font_size=20][center]{0}[/center][/font_size]\n[hr]\n"
 
-const ENTRY_LINK_EMPTY_TEMPLATE = "[ul bullet=-][url]{0}[/url][/ul]\n"
-const ENTRY_LINK_TEMPLATE = "[ul bullet=-][url={0}]{1}[/url][/ul]\n"
+const ENTRY_LINK_EMPTY_TEMPLATE: String = "[ul bullet=-][url]{0}[/url][/ul]\n"
+const ENTRY_LINK_TEMPLATE: String = "[ul bullet=-][url={0}]{1}[/url][/ul]\n"
 
-const FROM_TEMPLATE = "From {0} by {1}:"
-const FILE_TEMPLATE = "[ul bullet=-][code]res://{0}[/code][/ul]"
+const FROM_TEMPLATE: String = "From {0} by {1}:"
+const FILE_TEMPLATE: String = "[ul bullet=-][code]res://{0}[/code][/ul]"
 
 
 @onready var game_credits_label := %GameCreditsRichTextLabel
@@ -71,6 +71,7 @@ func _build_header(template: String, entry: Dictionary) -> String:
 func _build_element(data: Dictionary) -> String:
 	if data.has(LINK_ATTRIBUTE_NAME):
 		return BODY_PRE + ENTRY_LINK_EMPTY_TEMPLATE.format([data[LINK_ATTRIBUTE_NAME]]) + BODY_POST
+
 	elif data.has(TEXT_ATTRIBUTE_NAME):
 		var body := data[TEXT_ATTRIBUTE_NAME] as String
 
@@ -78,6 +79,7 @@ func _build_element(data: Dictionary) -> String:
 			body = tr(body, &"Credits")
 
 		return BODY_PRE + body + BODY_POST
+
 	elif data.has(SOURCE_ATTRIBUTE_NAME):
 		var path = "res://" + data[SOURCE_ATTRIBUTE_NAME]
 		if not FileAccess.file_exists(path):
@@ -89,6 +91,7 @@ func _build_element(data: Dictionary) -> String:
 			source = tr(source, &"Credits")
 
 		return BODY_PRE + source + BODY_POST
+
 	elif data.has(FILES_ATTRIBUTE_NAME):
 		# Should have at least from and author.
 		if not data.has_all([ FROM_ATTRIBUTE_NAME, AUTHOR_ATTRIBUTE_NAME ]):
@@ -127,6 +130,7 @@ func _build_element(data: Dictionary) -> String:
 
 func _build_sub_section(data: Array) -> String:
 	var ret := ""
+
 	for entry in data:
 		if entry is not Dictionary:
 			# Malformed, skip.
@@ -144,6 +148,7 @@ func _build_sub_section(data: Array) -> String:
 
 func _build_section(data: Array) -> String:
 	var ret := ""
+
 	for entry in data:
 		if entry is not Dictionary:
 			# Malformed, skip.
@@ -160,6 +165,7 @@ func _build_section(data: Array) -> String:
 
 func _build_super_sections(data: Array) -> String:
 	var ret := ""
+
 	for entry in data:
 		if entry is not Dictionary:
 			# Malformed, skip.
@@ -189,13 +195,13 @@ func _fill_credits() -> void:
 
 
 func _fill_credits_option(index: int) -> void:
-	var license_info_array : Array[Dictionary] = Engine.get_copyright_info()
+	var license_info_array: Array[Dictionary] = Engine.get_copyright_info()
 	if index >= license_info_array.size():
 		# Out of range
 		return
 
-	var license_info : Dictionary = license_info_array[index]
-	var license_parts : Array = license_info["parts"]
+	var license_info: Dictionary = license_info_array[index]
+	var license_parts: Array = license_info["parts"]
 
 	# TODO: Add some proper entry for "public-domain".
 
@@ -212,13 +218,13 @@ func _fill_credits_option(index: int) -> void:
 
 	# Helper function to add entries.
 	var add_entries := func (license: String, copyright: Array) -> void:
-		var authors : Array = licenses.get_or_add(license, [])
+		var authors: Array = licenses.get_or_add(license, [])
 		for author: String in copyright:
 			if not authors.has(author):
 				authors.push_back(author)
 
 	for part: Dictionary in license_parts:
-		var license : String = part["license"]
+		var license: String = part["license"]
 		var check_combined := combined_license_regex.search(license)
 		if check_combined:
 			var name_1 := check_combined.get_string("name_1")
@@ -237,7 +243,7 @@ func _fill_credits_option(index: int) -> void:
 		else:
 			add_entries.call(license, part["copyright"])
 
-	var license_string : String = ""
+	var license_string: String = ""
 
 	for license: String in licenses.keys():
 		license_string += "[font_size=20]" + license + "[/font_size]\n"

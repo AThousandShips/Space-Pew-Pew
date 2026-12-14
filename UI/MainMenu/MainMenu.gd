@@ -1,7 +1,7 @@
 extends Control
 
 
-const SETTINGS_FILE_PATH = "user://settings.cfg"
+const SETTINGS_FILE_PATH: String = "user://settings.cfg"
 
 
 signal continue_pressed()

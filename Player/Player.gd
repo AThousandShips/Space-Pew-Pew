@@ -1,22 +1,25 @@
 extends RigidBody2D
 
 
-const LASER_SCENE = preload("res://Player/Laser/Laser.tscn")
+const LASER_SCENE: PackedScene = preload("res://Player/Laser/Laser.tscn")
 
 
-const TURN_ACCEL = 20.0
-const TURN_DECEL = 20.0
-const MAX_ANGULAR_VELOCITY = PI
+const TURN_ACCEL: float = 20.0
+const TURN_DECEL: float = 20.0
+const MAX_ANGULAR_VELOCITY: float = PI
 
-const MOVE_FORWARD_ACCEL = 300.0
-const MOVE_BACK_ACCEL = 128.0
-const MOVE_DECEL = 128.0
-const MAX_MOVE_VELOCITY = 256.0
+const MOVE_FORWARD_ACCEL: float = 300.0
+const MOVE_BACK_ACCEL: float = 128.0
+const MOVE_DECEL: float = 128.0
+const MAX_MOVE_VELOCITY: float = 256.0
 
-const HIT_COOLDOWN = 4.0
-const HIT_REPEAT = 6
-const SHOOT_COOLDOWN = 1.0 / 5.0
-const LASER_VELOCITY = 500
+const HIT_COOLDOWN: float = 4.0
+const HIT_REPEAT: int = 6
+const SHOOT_COOLDOWN: float = 1.0 / 5.0
+const LASER_VELOCITY: float = 500
+
+
+const MAX_LIVES: int = 10
 
 
 @onready var laser_audio_player := $LaserAudioPlayer
@@ -30,7 +33,7 @@ var lives := 5
 var score := 0
 var shoot_time := 0.0
 var is_hit := false
-var hit_tween : Tween
+var hit_tween: Tween
 
 
 func exit_map() -> void:
@@ -50,6 +53,12 @@ func collide_target(_area: PhysicsBody2D) -> bool:
 func add_score(points: int) -> void:
 	score += points
 	_update_points()
+
+
+func pick_up_life(new_lives: int) -> bool:
+	lives = mini(lives + new_lives, MAX_LIVES)
+	_update_lives()
+	return true
 
 
 func _get_hit() -> void:
@@ -150,7 +159,7 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 
 func _spawn_laser_at(laser_position: Vector2) -> void:
-	var laser : RigidBody2D = LASER_SCENE.instantiate()
+	var laser: RigidBody2D = LASER_SCENE.instantiate()
 
 	laser.rotation = global_rotation
 	laser.position = laser_position

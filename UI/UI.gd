@@ -13,7 +13,7 @@ extends Node
 
 # Main Menu.
 
-@onready var main_menu_base : Control = %MainMenu
+@onready var main_menu_base: Control = %MainMenu
 
 # Credits Menu.
 
